@@ -1,0 +1,47 @@
+appId: com.handytoolbox.desktop
+productName: Handy-Toolbox
+copyright: Copyright © 2026 Handy-Toolbox Contributors
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - dist/**/*
+  - assets/icons/**/*
+  - package.json
+  - '!**/*.map'
+
+asar: true
+asarUnpack:
+  - dist/worker/**/*
+
+win:
+  executableName: Handy-Toolbox
+  icon: assets/icons/icon.ico
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  artifactName: Handy-Toolbox-Setup-${version}.${ext}
+  installerIcon: assets/icons/icon.ico
+  uninstallerIcon: assets/icons/icon.ico
+  installerHeaderIcon: assets/icons/icon.ico
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Handy-Toolbox
+  uninstallDisplayName: Handy-Toolbox
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: Handy-Toolbox-Portable-${version}.${ext}

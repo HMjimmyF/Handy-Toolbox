@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light;
+  --app-bg: #f3f6fc;
+  --surface: #ffffff;
+  --text-strong: #142744;
+  --text-body: #344861;
+  --text-muted: #66758c;
+  --text-faint: #8a97aa;
+  --border: #dfe7f2;
+  --accent: #0b6cff;
+  --accent-strong: #0754db;
+  --accent-soft: #eaf2ff;
+  --accent-warm: #f4a616;
+  --scrollbar-size: 6px;
+  font-family: 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text-body);
+  background: var(--app-bg);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(11, 108, 255, 0.82);
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size) !important;
+  height: var(--scrollbar-size) !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 99px;
+  background-color: #aebdd2;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+  background-color: transparent;
+}
+
+/* Ant Design 会给表格注入原生 scrollbar-color，优先于 WebKit 自定义宽度。 */
+.ant-table,
+.ant-table-body,
+.ant-table-content,
+.ant-table-header {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
